@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Dark gym theme - near black */
+    --background: 0.12 0.006 250;
+    --foreground: 0.98 0 0;
+    --card: 0.17 0.008 250;
+    --card-foreground: 0.98 0 0;
+    --popover: 0.17 0.008 250;
+    --popover-foreground: 0.98 0 0;
+    /* Brand red crimson */
+    --primary: 0.42 0.17 22;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.2 0.01 250;
+    --secondary-foreground: 0.98 0 0;
+    --muted: 0.2 0.01 250;
+    --muted-foreground: 0.58 0.012 250;
+    --accent: 0.38 0.16 22;
+    --accent-foreground: 0.98 0 0;
+    --destructive: 0.42 0.17 22;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.25 0.01 250;
+    --input: 0.22 0.01 250;
+    --ring: 0.42 0.17 22;
+    --chart-1: 0.42 0.17 22;
+    --chart-2: 0.6 0.118 184;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.189 84;
+    --chart-5: 0.77 0.188 70;
+    --sidebar: 0.15 0.007 250;
+    --sidebar-foreground: 0.98 0 0;
+    --sidebar-primary: 0.42 0.17 22;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.2 0.01 250;
+    --sidebar-accent-foreground: 0.98 0 0;
+    --sidebar-border: 0.25 0.01 250;
+    --sidebar-ring: 0.42 0.17 22;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-oswald {
+    font-family: "Oswald", sans-serif;
+  }
+
+  .text-brand-red {
+    color: oklch(0.45 0.18 22);
+  }
+
+  .bg-brand-red {
+    background-color: oklch(0.42 0.17 22);
+  }
+
+  .bg-brand-red-hover:hover {
+    background-color: oklch(0.48 0.19 22);
+  }
+
+  .border-brand-red {
+    border-color: oklch(0.35 0.14 22);
+  }
+
+  .card-surface {
+    background-color: oklch(0.17 0.008 250);
+    border: 1px solid oklch(0.3 0.12 22 / 0.4);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px oklch(0.42 0.17 22 / 0.3), 0 4px 16px
+      oklch(0 0 0 / 0.5);
+  }
+
+  .glow-red-hover:hover {
+    box-shadow: 0 0 30px oklch(0.42 0.17 22 / 0.5), 0 8px 24px
+      oklch(0 0 0 / 0.6);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+  }
+
+  .section-fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .section-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .red-divider {
+    width: 60px;
+    height: 3px;
+    background-color: oklch(0.42 0.17 22);
+    margin: 0 auto 1.5rem;
+  }
+}
